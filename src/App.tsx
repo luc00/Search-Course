@@ -15,6 +15,7 @@ import {
   SearchResponse 
 } from "./services/geminiService";
 import { CoursePlayer } from "./components/CoursePlayer";
+import { SplashLoader } from "./components/SplashLoader";
 import { cn } from "./lib/utils";
 
 // Curated starter courses to display directly on the homepage
@@ -84,6 +85,8 @@ export default function App() {
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
   const [view, setView] = useState<"home" | "results" | "compare" | "player">("home");
   const [selectedCourses, setSelectedCourses] = useState<Course[]>([]);
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashKey, setSplashKey] = useState(0);
   
   // Voice Recording state
   const [isRecording, setIsRecording] = useState(false);
@@ -238,6 +241,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-[#202124] font-sans selection:bg-blue-100 flex flex-col justify-between">
+      <AnimatePresence>
+        {showSplash && (
+          <SplashLoader
+            key={splashKey}
+            onComplete={() => setShowSplash(false)}
+          />
+        )}
+      </AnimatePresence>
+
       {/* Header */}
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200/80 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -962,7 +974,16 @@ export default function App() {
           <div className="flex items-center gap-6">
             <span>Corsi Verificati</span>
             <span>Rilascio Attestati</span>
-            <span>Google Gemini Search Grounding</span>
+            <button
+              type="button"
+              onClick={() => {
+                setSplashKey((k) => k + 1);
+                setShowSplash(true);
+              }}
+              className="text-gray-500 hover:text-blue-600 transition-colors font-medium whitespace-nowrap"
+            >
+              Rivedi intro
+            </button>
           </div>
           <p>© 2026 SearchCourse. Tutti i diritti riservati.</p>
         </div>
