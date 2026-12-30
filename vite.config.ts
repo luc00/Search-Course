@@ -6,7 +6,7 @@ import {defineConfig, loadEnv} from 'vite';
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
-    base: mode === 'production' ? '/Search-Course/' : '/',
+    base: process.env.GITHUB_PAGES === 'true' ? '/Search-Course/' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
